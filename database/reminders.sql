@@ -84,7 +84,7 @@ CREATE OR REPLACE FUNCTION public.configure_nail_reminders(p_endpoint text,p_sec
 RETURNS void LANGUAGE plpgsql SECURITY INVOKER SET search_path=public,pg_temp AS $$
 DECLARE current_bot text;
 BEGIN
- IF p_endpoint !~ '^https://[^/]+/internal/reminders$' OR length(p_secret)<32 OR coalesce(p_bot_id,'') !~ '^[0-9]+$' THEN
+ IF p_endpoint !~ '^https://[^/?#]+(/b/[a-z][a-z0-9-]{1,30})?/internal/reminders$' OR length(p_secret)<32 OR coalesce(p_bot_id,'') !~ '^[0-9]+$' THEN
   RAISE EXCEPTION 'Invalid reminder endpoint configuration';
  END IF;
  IF cardinality(p_offsets) NOT BETWEEN 1 AND 5 OR EXISTS(SELECT 1 FROM unnest(p_offsets) x WHERE x IS NULL OR x NOT BETWEEN 1 AND 10080) THEN
