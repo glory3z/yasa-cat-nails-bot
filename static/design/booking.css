@@ -188,3 +188,9 @@ body>nav{background:rgba(255,253,251,.98)}
 @media(max-width:359px){.hero h1{font-size:27px}}
 
 .cta-arrow{font-family:Onest,Arial,sans-serif;font-variant-emoji:text}
+
+/* Gallery captions remain legible against the page and the photos. */
+.work-card{background:#34272e;box-shadow:0 7px 18px rgba(45,30,37,.16),0 1px 4px rgba(45,30,37,.1)}
+.work-info{justify-content:flex-start;gap:8px;min-height:54px;padding:14px 13px;background:#34272e;color:#fffaf8;font-size:13px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.work-price{color:#fffaf8;font-size:13px}.work-meta{color:#eadce1;font-size:12px;font-weight:500}
+@media(max-width:359px){.work-info{padding:12px 10px;font-size:12px}}
