@@ -17,6 +17,7 @@ from booking_availability import install, CLIENT_SCRIPT
 from booking_messages import ADMIN_CSS
 from booking_runtime import BookingRuntime
 from booking_reminders import install as install_reminders
+from review_system import install as install_reviews
 
 TOKEN = os.environ.get('BOT_TOKEN', '')
 SECRET = os.environ.get('WEBHOOK_SECRET', '')
@@ -57,7 +58,7 @@ def get_http():
 with open('index.html', encoding='utf-8') as f:
     HTML_PAGE = replace_work_photos(f.read())
 with open('static/client-enhance.js', encoding='utf-8') as f:
-    CLIENT_JS = ADMIN_ACCESS_JS + '\n' + f.read() + '\n' + CLIENT_SCRIPT
+    CLIENT_JS = ADMIN_ACCESS_JS + '\n' + f.read() + '\n' + CLIENT_SCRIPT + '\n' + open('static/reviews.js', encoding='utf-8').read()
 with open('admin.html', encoding='utf-8') as f:
     ADMIN_PAGE = f.read().replace('<main>', '<main><a href="/" style="display:inline-block;margin-bottom:16px;color:#77554e;font-size:16px;text-decoration:none;padding:10px 0">← Выйти из кабинета</a>', 1).replace('</head>',ADMIN_CSS+'<link rel="stylesheet" href="/static/design/master.css"></head>',1)
 
@@ -122,6 +123,7 @@ async def require_admin(raw_init_data):
     return user
 
 install(app, sb_request, verify_init_data, MOSCOW, ALLOWED_TIMES)
+install_reviews(app, sb_request, verify_init_data, require_admin)
 BOT = MultiAdminRuntime(sb_request,get_http,TOKEN,MASTER_ID,URL,MOSCOW,RECEIPT_BUCKET)
 REMINDERS = install_reminders(app,sb_request,get_http,TOKEN,URL,SECRET,MOSCOW,require_admin,master_name='Ярослава',address='Москва, м. Новогиреево')
 
