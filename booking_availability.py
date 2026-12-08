@@ -1,6 +1,7 @@
 import base64
 import hashlib
 import re
+from pathlib import Path
 from urllib.parse import quote
 from fastapi import HTTPException, Request
 from fastapi.responses import HTMLResponse, Response
@@ -44,7 +45,7 @@ hint.addEventListener('click',()=>{if(!document.getElementById('datetime').hidde
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.getElementById('datetime').hidden)renderTimes();});
 if(!document.getElementById('datetime').hidden)renderTimes();
 async function reloadPhotos(){
- try{const response=await fetch('/api/work-photos',{cache:'no-store'});if(!response.ok)return;const data=await response.json(),grid=document.querySelector('.works-grid');if(!grid||!Array.isArray(data.photos))return;const fragment=document.createDocumentFragment();for(const photo of data.photos){const card=document.createElement('div'),image=document.createElement('img');card.className='work-card';image.src=photo.url;image.alt=photo.caption||'Работа мастера';image.loading='lazy';image.decoding='async';card.appendChild(image);if(photo.caption){const info=document.createElement('div');info.className='work-info';info.textContent=photo.caption;card.appendChild(info)}fragment.appendChild(card)}grid.replaceChildren(fragment)}catch(error){console.warn('Не удалось обновить примеры работ')}
+ try{const response=await fetch('/api/work-photos',{cache:'no-store'});if(!response.ok)return;const data=await response.json(),grid=document.querySelector('.works-grid');if(!grid||!Array.isArray(data.photos))return;const fragment=document.createDocumentFragment();for(const [photoIndex,photo] of data.photos.entries()){const card=document.createElement('div'),image=document.createElement('img');card.className='work-card';image.src=photo.url;image.alt=photo.caption||'Работа мастера';image.loading=photoIndex<2?'eager':'lazy';image.decoding='async';card.appendChild(image);if(photo.caption){const info=document.createElement('div');info.className='work-info';info.textContent=photo.caption;card.appendChild(info)}fragment.appendChild(card)}grid.replaceChildren(fragment)}catch(error){console.warn('Не удалось обновить примеры работ')}
 }
 reloadPhotos();document.addEventListener('visibilitychange',()=>{if(!document.hidden)reloadPhotos()});
 })();
@@ -62,6 +63,10 @@ def install(app, sb_request, verify_init_data, moscow, allowed_times):
         except ValueError:
             return match.group(0)
         digest = hashlib.sha256(data).hexdigest()
+        # Keep the original digest so existing gallery visibility settings survive.
+        preview = Path('static/design/works') / (digest + '.webp')
+        if preview.is_file():
+            data, mime = preview.read_bytes(), 'image/webp'
         photo_assets[digest] = (data, mime)
         return 'src="/static/work-photo/' + digest + '"'
 

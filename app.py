@@ -10,6 +10,7 @@ from datetime import datetime, timedelta, timezone
 from urllib.parse import parse_qsl
 from fastapi import FastAPI, HTTPException, Request, UploadFile, File, Form, Header, BackgroundTasks
 from fastapi.responses import HTMLResponse, Response
+from fastapi.staticfiles import StaticFiles
 import httpx
 from work_photos import replace_work_photos
 from booking_availability import install, CLIENT_SCRIPT
@@ -29,8 +30,9 @@ ALLOWED_TIMES = ('11:00', '13:30', '16:00', '18:30', '20:30')
 RECEIPT_TYPES = {'image/jpeg':'jpg','image/png':'png','image/webp':'webp','application/pdf':'pdf'}
 MAX_RECEIPT_SIZE = 10 * 1024 * 1024
 RECEIPT_BUCKET = 'nail-private-receipts'
-BUILD = 'receipt-flow-v5-reminders'
+BUILD = 'booking-design-2026-12-08'
 app = FastAPI()
+app.mount('/static/design', StaticFiles(directory='static/design'), name='booking-design')
 HTTP_CLIENT = None
 TELEGRAM_SETUP_TASK = None
 REMINDER_SETUP_TASK = None
@@ -57,7 +59,7 @@ with open('index.html', encoding='utf-8') as f:
 with open('static/client-enhance.js', encoding='utf-8') as f:
     CLIENT_JS = ADMIN_ACCESS_JS + '\n' + f.read() + '\n' + CLIENT_SCRIPT
 with open('admin.html', encoding='utf-8') as f:
-    ADMIN_PAGE = f.read().replace('<main>', '<main><a href="/" style="display:inline-block;margin-bottom:16px;color:#77554e;font-size:16px;text-decoration:none;padding:10px 0">← Выйти из кабинета</a>', 1).replace('</head>',ADMIN_CSS+'</head>',1)
+    ADMIN_PAGE = f.read().replace('<main>', '<main><a href="/" style="display:inline-block;margin-bottom:16px;color:#77554e;font-size:16px;text-decoration:none;padding:10px 0">← Выйти из кабинета</a>', 1).replace('</head>',ADMIN_CSS+'<link rel="stylesheet" href="/static/design/master.css"></head>',1)
 
 def sb_headers(content_type=None):
     headers = {'apikey':SUPABASE_KEY,'Authorization':f'Bearer {SUPABASE_KEY}'}

@@ -30,7 +30,7 @@
 
   function escapeText(value) {
     return String(value ?? '').replace(/[&<>"']/g, function (char) {
-      return {'&':'&','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char];
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char];
     });
   }
 
@@ -45,7 +45,7 @@
     textarea.id = 'client-comment';
     textarea.rows = 3;
     textarea.maxLength = 2000;
-    textarea.style.cssText = 'width:100%;border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;resize:vertical;';
+    textarea.style.cssText = 'resize:vertical;';
     const submitButton = form.querySelector('button[type="submit"]');
     form.insertBefore(label, submitButton);
     form.insertBefore(textarea, submitButton);
@@ -68,7 +68,7 @@
       <label class="label" for="receipt-file">Чек об оплате</label>
       <input id="receipt-file" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf">
       <label class="label" for="receipt-comment">Комментарий к чеку</label>
-      <textarea id="receipt-comment" rows="3" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;resize:vertical;"></textarea>
+      <textarea id="receipt-comment" rows="3" style="resize:vertical;"></textarea>
       <button id="receipt-submit" class="primary" style="margin-top:20px" disabled>Отправить чек</button>
       <p id="receipt-error" class="error" role="alert"></p>
     `;
@@ -292,6 +292,16 @@
   (async function init() {
     try {
       config = await api('/api/config');
+      if (Array.isArray(config.services) && Array.isArray(config.addons)) {
+        const normalize = row => ({...row, id: String(row.id), price: Number(row.price || 0), minutes: Number(row.minutes || 0)});
+        services.splice(0, services.length, ...config.services.map(normalize));
+        addons.splice(0, addons.length, ...config.addons.map(normalize));
+        if (state.service) state.service = services.find(item => item.id === state.service.id) || null;
+        state.addons = state.addons.map(selected => addons.find(item => item.id === selected.id)).filter(Boolean);
+        renderServices();
+        renderHomeServices();
+      }
+
     } catch (error) {
       console.error(error);
     }
