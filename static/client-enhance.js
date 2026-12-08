@@ -205,6 +205,7 @@
     if (!container) return;
     try {
       const bookings = await api('/api/bookings/mine');
+      const reviewState = await (window.reviewEligibility?.() || Promise.resolve({eligible:[],reviewed:[]}));
       if (!bookings.length) {
         container.innerHTML = '<div class="empty"><h2>Пока нет записей</h2><p>Выбери услугу и удобное время.</p><button class="primary" data-go="services">Выбрать услугу</button></div>';
         return;
@@ -219,9 +220,12 @@
             <div class="summary-row"><span>Предоплата</span><span>${money(booking.deposit_rub)}</span></div>
             <div class="summary-row"><span>Статус</span><span>${STATUS_TEXT[booking.status] || escapeText(booking.status)}</span></div>
             ${canCancel ? `<div class="booking-actions"><button class="secondary" data-cancel="${booking.id}">Отменить</button></div>` : ''}
+            ${reviewState.eligible.includes(booking.id) && !reviewState.reviewed.includes(booking.id) ? `<button class="primary" style="margin-top:12px" data-review="${escapeText(booking.id)}">Оставить отзыв</button>` : ''}
+            ${reviewState.reviewed.includes(booking.id) ? '<p class="meta">Отзыв опубликован</p>' : ''}
           </div>
         `;
       }).join('');
+      container.querySelectorAll('[data-review]').forEach(button => button.onclick = () => window.openReviewForm(button, button.dataset.review));
       container.querySelectorAll('[data-cancel]').forEach(function (button) {
         button.onclick = async function () {
           if (!window.confirm('Отменить запись?')) return;
