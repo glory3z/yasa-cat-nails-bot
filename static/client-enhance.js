@@ -30,7 +30,7 @@
 
   function escapeText(value) {
     return String(value ?? '').replace(/[&<>"']/g, function (char) {
-      return {'&':'&','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char];
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char];
     });
   }
 
@@ -45,7 +45,7 @@
     textarea.id = 'client-comment';
     textarea.rows = 3;
     textarea.maxLength = 2000;
-    textarea.style.cssText = 'width:100%;border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;resize:vertical;';
+    textarea.style.cssText = 'resize:vertical;';
     const submitButton = form.querySelector('button[type="submit"]');
     form.insertBefore(label, submitButton);
     form.insertBefore(textarea, submitButton);
@@ -68,7 +68,7 @@
       <label class="label" for="receipt-file">Чек об оплате</label>
       <input id="receipt-file" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf">
       <label class="label" for="receipt-comment">Комментарий к чеку</label>
-      <textarea id="receipt-comment" rows="3" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;resize:vertical;"></textarea>
+      <textarea id="receipt-comment" rows="3" style="resize:vertical;"></textarea>
       <button id="receipt-submit" class="primary" style="margin-top:20px" disabled>Отправить чек</button>
       <p id="receipt-error" class="error" role="alert"></p>
     `;
@@ -205,6 +205,7 @@
     if (!container) return;
     try {
       const bookings = await api('/api/bookings/mine');
+      const reviewState = await (window.reviewEligibility?.() || Promise.resolve({eligible:[],reviewed:[]}));
       if (!bookings.length) {
         container.innerHTML = '<div class="empty"><h2>Пока нет записей</h2><p>Выбери услугу и удобное время.</p><button class="primary" data-go="services">Выбрать услугу</button></div>';
         return;
@@ -219,9 +220,12 @@
             <div class="summary-row"><span>Предоплата</span><span>${money(booking.deposit_rub)}</span></div>
             <div class="summary-row"><span>Статус</span><span>${STATUS_TEXT[booking.status] || escapeText(booking.status)}</span></div>
             ${canCancel ? `<div class="booking-actions"><button class="secondary" data-cancel="${booking.id}">Отменить</button></div>` : ''}
+            ${reviewState.eligible.includes(booking.id) && !reviewState.reviewed.includes(booking.id) ? `<button class="primary" style="margin-top:12px" data-review="${escapeText(booking.id)}">Оставить отзыв</button>` : ''}
+            ${reviewState.reviewed.includes(booking.id) ? '<p class="meta">Отзыв опубликован</p>' : ''}
           </div>
         `;
       }).join('');
+      container.querySelectorAll('[data-review]').forEach(button => button.onclick = () => window.openReviewForm(button, button.dataset.review));
       container.querySelectorAll('[data-cancel]').forEach(function (button) {
         button.onclick = async function () {
           if (!window.confirm('Отменить запись?')) return;
@@ -292,6 +296,16 @@
   (async function init() {
     try {
       config = await api('/api/config');
+      if (Array.isArray(config.services) && Array.isArray(config.addons)) {
+        const normalize = row => ({...row, id: String(row.id), price: Number(row.price || 0), minutes: Number(row.minutes || 0)});
+        services.splice(0, services.length, ...config.services.map(normalize));
+        addons.splice(0, addons.length, ...config.addons.map(normalize));
+        if (state.service) state.service = services.find(item => item.id === state.service.id) || null;
+        state.addons = state.addons.map(selected => addons.find(item => item.id === selected.id)).filter(Boolean);
+        renderServices();
+        renderHomeServices();
+      }
+
     } catch (error) {
       console.error(error);
     }

@@ -1,128 +1,34 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#faf8f5"><script src="https://telegram.org/js/telegram-web-app.js"></script><title>Yasa cat · nail artist</title><style>
-:root{--bg:#faf8f5;--paper:#fff;--ink:#302b29;--muted:#837b76;--line:#e9e2dc;--rose:#ead6d0;--accent:#77554e;--soft:#f3eeea}
-*{box-sizing:border-box}
-html,body{height:100%;overscroll-behavior-y:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-text-size-adjust:100%}
-button,input{font:inherit}
-button{cursor:pointer;-webkit-tap-highlight-color:transparent;color:inherit;touch-action:manipulation}
-button:disabled{cursor:default;opacity:.4}
-button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-main{max-width:460px;margin:auto;padding:24px 22px calc(96px + env(safe-area-inset-bottom, 20px));min-height:100vh}
-header{margin-bottom:28px;display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:24px;font-weight:700;letter-spacing:-0.5px}
-.brand small{display:block;font-size:9px;font-weight:600;letter-spacing:2px;color:var(--muted);margin-top:0;text-transform:uppercase}
-.tag-geo{font-size:11px;color:var(--accent);background:var(--soft);padding:6px 10px;border-radius:20px;border:1px solid var(--line)}
-h1,h2,p{margin:0}
-h1{font-size:32px;line-height:1.2;letter-spacing:-1px;font-weight:600}
-h2{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.4px}
-.eyebrow{font-size:10px;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:12px}
-.muted{color:var(--muted)}
-.primary,.secondary{width:100%;border:0;border-radius:14px;padding:16px 20px;font-size:14px;font-weight:600;min-height:52px}
-.primary{background:var(--ink);color:white}
-.secondary{background:var(--soft);color:var(--ink)}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:28px 0 14px}
-.text-btn{padding:6px 0;border:0;background:none;color:var(--accent);font-size:12px}
-.feature-row{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:14px 0;gap:16px}
-.feature-row:last-child{border:0}
-.service-name{font-size:14px;font-weight:600}
-.meta{font-size:12px;color:var(--muted);margin-top:4px}
-.price{font-size:14px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-.master{display:flex;align-items:center;gap:14px;border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:16px;margin-top:20px}
-.avatar{height:44px;width:44px;display:grid;place-items:center;border-radius:50%;background:var(--rose);font-size:18px;color:var(--accent);flex:none;font-weight:600}
-.fine{font-size:11px;line-height:1.6;color:var(--muted)}
-nav{position:fixed;bottom:0;left:0;right:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom, 12px));background:var(--bg);border-top:1px solid var(--line);z-index:100;transform:translateZ(0);-webkit-transform:translateZ(0)}
-.nav-inner{max-width:420px;margin:auto;display:flex;gap:6px}
-nav button{flex:1;background:transparent;border:0;border-radius:12px;padding:9px 3px;color:var(--muted);font-size:10px}
-nav button.active{background:var(--soft);color:var(--ink)}
-nav svg{display:block;width:20px;height:20px;margin:0 auto 4px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.screen[hidden]{display:none}
-.step{display:flex;gap:8px;align-items:center;margin:20px 0}
-.step span{height:3px;background:var(--line);flex:1;border-radius:8px}
-.step span.on{background:var(--accent)}
-.back{border:0;background:none;padding:0;margin:0 0 16px;font-size:12px;color:var(--muted)}
-.service{display:block;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:10px}
-.service.selected{border-color:var(--accent);background:#fcf7f4}
-.service-top{display:flex;justify-content:space-between;gap:16px}
-.service-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
-.radio{width:18px;height:18px;border:1px solid var(--line);border-radius:50%;flex:none}
-.selected .radio{border:5px solid var(--accent)}
-.action{margin-top:24px}
-.selection{background:var(--soft);border-radius:14px;padding:14px;margin:18px 0;font-size:13px}
-.calendar-title{display:flex;align-items:center;justify-content:space-between;margin:22px 0 14px}
-.month-btn{background:none;border:1px solid var(--line);border-radius:10px;width:32px;height:32px}
-.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
-.weekday{font-size:10px;color:var(--muted);padding:5px 0}
-.day{border:0;background:none;border-radius:12px;min-height:38px;font-size:13px}
-.day.selected,.time.selected{background:var(--ink);color:white}
-.day:disabled{opacity:.2}
-.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.time{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:12px 4px;font-size:13px}
-.label{display:block;font-size:12px;color:var(--muted);margin:18px 0 7px}
-input{width:100%;border:1px solid var(--line);border-radius:12px;background:white;padding:14px;color:var(--ink);font-size:16px;-webkit-user-select:text;user-select:text}
-.summary{background:white;border:1px solid var(--line);padding:18px;border-radius:18px;margin:18px 0}
-.summary-row{display:flex;justify-content:space-between;gap:18px;font-size:13px;margin:10px 0}
-.summary-row span:first-child{color:var(--muted)}
-.summary-row span:last-child{text-align:right}
-.total{border-top:1px solid var(--line);padding-top:14px;font-weight:600}
-.success-icon{width:60px;height:60px;border-radius:50%;background:#e9ede6;display:grid;place-items:center;font-size:22px;color:#5a6a52;margin:18px 0}
-.empty{padding:32px 0;text-align:center}
-.empty h2{margin-bottom:8px}
-.empty p{font-size:13px;color:var(--muted);margin-bottom:22px}
-.booking-actions{display:flex;gap:8px;margin-top:14px}
-.booking-actions button{font-size:12px;padding:12px;min-height:44px}
-.error{color:#a24c46;font-size:12px;margin-top:10px}
-
-/* GRID WITH WORKS */
-.works-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.work-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 4px 16px rgba(84,58,42,.03)}
-.work-card img{width:100%;height:156px;object-fit:cover;object-position:center;display:block}
-.work-info{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
-.work-price{font-weight:700;color:var(--accent);font-size:13px}
-.work-meta{color:var(--muted);font-size:12px}
-
-/* ADDONS */
-.addon-item{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-top:8px;font-size:13px}
-.addon-item.checked{border-color:var(--accent);background:#fcf7f4}
-.custom-check{width:18px;height:18px;border-radius:5px;border:1px solid var(--line);display:grid;place-items:center;flex:none;margin-right:10px;font-size:11px}
-.addon-item.checked .custom-check{background:var(--accent);border-color:var(--accent);color:white}
-
-.info-banner{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:20px 0;font-size:12px;line-height:1.6}
-.toast{position:fixed;bottom:calc(88px + env(safe-area-inset-bottom, 16px));left:50%;transform:translateX(-50%);max-width:90%;background:var(--ink);color:white;font-size:12px;padding:12px 18px;border-radius:12px;z-index:200}
-.toast[hidden]{display:none}
-@media(min-width:650px){
-body{background:#eae5df}
-main{background:var(--bg);box-shadow:0 0 40px rgba(0,0,0,.04)}
-nav{max-width:460px;left:50%;transform:translateX(-50%)}
-.toast{transform:translateX(-50%)}
-}
-</style></head><body><main>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" content="#f3f2ef"><script src="https://telegram.org/js/telegram-web-app.js"></script><meta name="color-scheme" content="light"><meta name="description" content="Запись на маникюр к Ярославе в Новогиреево: услуги, свободное время и примеры работ."><title>Yasa cat · запись на маникюр</title><link rel="stylesheet" href="/static/design/booking.css?v=20261208e"></head><body><a class="skip-link" href="#home">К содержимому</a><main>
 <header>
-  <div class="brand">Yasa cat<small>NAIL ARTIST</small></div>
-  <div class="tag-geo">м. Новогиреево</div>
+  <div class="brand">YASA <span>CAT</span><small>NAIL STUDIO</small></div>
+  <div class="tag-geo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Новогиреево</div>
 </header>
 
 <section id="home" class="screen">
-  <p class="eyebrow">Маникюр & Наращивание</p>
-  <h1>Стиль, форма<br>и бережный уход.</h1>
-
-  <button class="primary" style="margin-top:20px" data-go="services">Записаться на маникюр <span aria-hidden="true">↗</span></button>
-
-  <div class="section-head">
-    <h2>Прайс-лист</h2>
-    <button class="text-btn" data-go="services">Все услуги →</button>
+  <div class="hero">
+    <div class="hero-copy"><p class="hero-location">МОСКВА · НОВОГИРЕЕВО</p><h1>Твои ногти.<br>Твой стиль.</h1><p>Маникюр и дизайн у Ярославы</p></div>
+    <div class="hero-photo"><img src="/static/work-photo/72e6baaa3a42165d6055a933880dfff800b911c8220f877cd079d64c2187c93c" alt="Маникюр с дизайном" fetchpriority="high"><span class="hero-photo-label">YASA CAT<br>NAIL STUDIO</span></div>
+    <button class="primary" data-go="services"><span>Записаться</span><span class="cta-arrow" aria-hidden="true">↗</span></button>
   </div>
-  <div id="home-services"></div>
 
   <div class="section-head">
-    <h2>Примеры работ</h2>
+    <h2>Свежие работы<span class="section-dot">.</span></h2>
   </div>
   <div class="works-grid">
-    <div class="work-card"><img src="data:image/jpeg;base64,...(photo 1)..." alt="Работа мастера"><div class="work-info"><span class="work-price">1 800 ₽</span><span class="work-meta">⏱ 1 ч 15 мин</span></div></div>
-    <div class="work-card"><img src="data:image/jpeg;base64,...(photo 2)..." alt="Работа мастера"><div class="work-info"><span class="work-price">1 800 ₽</span><span class="work-meta">⏱ 1 ч 15 мин</span></div></div>
+    <div class="work-card"><img loading="eager" src="data:image/jpeg;base64,...(photo 1)..." alt="Работа мастера"><div class="work-info"><span class="work-price">1 800 ₽</span><span class="work-meta">⏱ 1 ч 15 мин</span></div></div>
+    <div class="work-card"><img loading="eager" src="data:image/jpeg;base64,...(photo 2)..." alt="Работа мастера"><div class="work-info"><span class="work-price">1 800 ₽</span><span class="work-meta">⏱ 1 ч 15 мин</span></div></div>
     <div class="work-card"><img src="data:image/jpeg;base64,...(photo 3)..." alt="Работа мастера"><div class="work-info"><span class="work-price">1 650 ₽</span><span class="work-meta">⏱ 1 ч 30 мин</span></div></div>
     <div class="work-card"><img src="data:image/jpeg;base64,...(photo 4)..." alt="Работа мастера"><div class="work-info"><span class="work-price">1 700 ₽</span><span class="work-meta">⏱ 1 ч 20 мин</span></div></div>
     <div class="work-card"><img src="data:image/jpeg;base64,...(photo 5)..." alt="Работа мастера"><div class="work-info"><span class="work-price">2 200 ₽</span><span class="work-meta">⏱ 1 ч 30 мин</span></div></div>
   </div>
+
+  <div class="section-head">
+    <h2>Прайс<span class="section-dot">.</span></h2>
+    <button class="text-btn" data-go="services">Все услуги</button>
+  </div>
+  <div id="home-services"></div>
+
+
 
   <div class="master">
     <div class="avatar">Я</div>
@@ -141,7 +47,7 @@ nav{max-width:460px;left:50%;transform:translateX(-50%)}
 
 <section id="services" class="screen" hidden>
   <h1>Выбери услугу</h1>
-  <p class="intro muted">Основной прайс мастера</p>
+  <p class="intro muted">Затем выберем дату и время.</p>
   <div class="step"><span class="on"></span><span></span><span></span></div>
   <div id="service-list"></div>
 
@@ -178,16 +84,16 @@ nav{max-width:460px;left:50%;transform:translateX(-50%)}
   <div id="summary" class="summary"></div>
   <form id="booking-form">
     <label class="label" for="name">Как к тебе обращаться</label>
-    <input id="name" name="name" placeholder="Твоё имя" autocomplete="off" maxlength="50" required>
+    <input id="name" name="name" placeholder="Твоё имя" autocomplete="name" maxlength="50" required>
     <label class="label" for="tg-user">Telegram для связи</label>
-    <input id="tg-user" name="tg" placeholder="@username" autocomplete="off" maxlength="50">
+    <input id="tg-user" name="tg" placeholder="@username" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="50">
     <button class="primary" type="submit" style="margin-top:20px;">Подтвердить запись</button>
   </form>
   <p id="form-error" class="error" role="alert"></p>
 </section>
 
 <section id="success" class="screen" hidden>
-  <div class="success-icon">✓</div>
+  <div class="success-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></div>
   <h1>Жду на ноготочки!</h1>
   <p class="intro muted">Запись сформирована.</p>
   <div id="success-summary" class="summary"></div>
@@ -211,17 +117,10 @@ nav{max-width:460px;left:50%;transform:translateX(-50%)}
 <div id="toast" class="toast" role="status" hidden></div>
 <script>
 'use strict';
-let lastTap = 0;
-document.addEventListener('touchend', e => {
-  const now = Date.now();
-  if (now - lastTap <= 300) { e.preventDefault(); }
-  lastTap = now;
-}, {passive: false});
-document.addEventListener('gesturestart', e => e.preventDefault());
-
 const tg = window.Telegram?.WebApp;
 tg?.ready();
 tg?.expand();
+try { tg?.setHeaderColor?.('#f3f2ef'); tg?.setBackgroundColor?.('#f3f2ef'); tg?.setBottomBarColor?.('#f3f2ef'); } catch (error) {}
 
 const services = [
   { id: 'hygiene', name: 'Гигиенический маникюр', description: 'Без покрытия / укрепление базой, топом', minutes: 45, price: 700 },
@@ -281,12 +180,12 @@ document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>go(b.dataset.na
 
 function renderServices(){
   $('service-list').innerHTML = services.map(s => `
-    <button class="service ${state.service?.id===s.id?'selected':''}" data-service="${s.id}">
+    <button type="button" class="service ${state.service?.id===s.id?'selected':''}" data-service="${escapeText(s.id)}" aria-pressed="${state.service?.id===s.id}">
       <div class="service-top">
-        <span class="service-name">${s.name}</span>
-        <span class="radio"></span>
+        <span class="service-name">${escapeText(s.name)}</span>
+        <span class="radio" aria-hidden="true"></span>
       </div>
-      <p class="meta">${s.description}</p>
+      <p class="meta">${escapeText(s.description || "")}</p>
       <div class="service-bottom">
         <span class="meta">${duration(s.minutes)}</span>
         <span class="price">${money(s.price)}</span>
@@ -305,10 +204,10 @@ function renderServices(){
   $('addons-list').innerHTML = addons.map(a => {
     const isChecked = state.addons.some(item => item.id === a.id);
     return `
-      <div class="addon-item ${isChecked?'checked':''}" data-addon="${a.id}">
+      <div class="addon-item ${isChecked?'checked':''}" data-addon="${escapeText(a.id)}" role="checkbox" tabindex="0" aria-checked="${isChecked}" aria-label="${escapeText(a.name)}">
         <div style="display:flex;align-items:center;">
-          <div class="custom-check">${isChecked?'✓':''}</div>
-          <span>${a.name}</span>
+          <div class="custom-check" aria-hidden="true">${isChecked?'<svg viewBox="0 0 16 16"><path d="m3 8 3 3 7-7"/></svg>':''}</div>
+          <span>${escapeText(a.name)}</span>
         </div>
         <span class="price">+${money(a.price)}</span>
       </div>
@@ -316,6 +215,9 @@ function renderServices(){
   }).join('');
 
   document.querySelectorAll('[data-addon]').forEach(item => {
+    item.onkeydown = event => {
+      if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); item.click(); document.querySelector(`[data-addon="${item.dataset.addon}"]`)?.focus(); }
+    };
     item.onclick = () => {
       const a = addons.find(x => x.id === item.dataset.addon);
       const idx = state.addons.findIndex(x => x.id === a.id);
@@ -328,15 +230,18 @@ function renderServices(){
   $('service-next').disabled = !state.service;
 }
 
+function renderHomeServices(){
 $('home-services').innerHTML = services.slice(0,4).map(s => `
   <div class="feature-row">
     <div>
-      <p class="service-name">${s.name}</p>
-      <p class="meta">${s.description}</p>
+      <p class="service-name">${escapeText(s.name)}</p>
+      <p class="meta">${escapeText(s.description || "")}</p>
     </div>
     <span class="price">${money(s.price)}</span>
   </div>
 `).join('');
+}
+renderHomeServices();
 
 $('service-next').onclick = () => { if(state.service) go('datetime'); };
 
@@ -400,7 +305,7 @@ $('next-month').onclick = () => { state.month = new Date(state.month.getFullYear
 $('time-next').onclick = () => { if(state.date && state.time) go('confirm'); };
 
 function summary(b){
-  const addonsHtml = b.addons && b.addons.length ? `<div class="summary-row"><span>Дизайн/Допы</span><span>${b.addons.map(a=>a.name).join('<br>')}</span></div>` : '';
+  const addonsHtml = b.addons && b.addons.length ? `<div class="summary-row"><span>Дизайн/Допы</span><span>${b.addons.map(a=>escapeText(a.name)).join('<br>')}</span></div>` : '';
   return `
     <p class="service-name">${escapeText(b.service.name)}</p>
     ${addonsHtml}
