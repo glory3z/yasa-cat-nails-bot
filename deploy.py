@@ -96,6 +96,7 @@ def inspect():
 def import_config():
     # Hex is case insensitive and survives imperfect VNC keyboard mappings.
     raw = getpass.getpass('Paste booking configuration as hex, then Enter: ')
+    print('PRIVATE_INPUT_CHECK', {'length': len(raw), 'non_hex_count': sum(c not in '0123456789abcdefABCDEF' for c in raw)})
     data = json.loads(bytes.fromhex(raw).decode())
     if not KEYS.issubset(data) or not all(isinstance(data[k], str) and data[k] for k in KEYS):
         raise ValueError('Incomplete booking configuration')
