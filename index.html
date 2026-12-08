@@ -1,18 +1,18 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" content="#fcf9f7"><script src="https://telegram.org/js/telegram-web-app.js"></script><meta name="color-scheme" content="light"><meta name="description" content="Запись на маникюр к Ярославе в Новогиреево: услуги, свободное время и примеры работ."><title>Yasa cat · запись на маникюр</title><link rel="stylesheet" href="/static/design/booking.css"></head><body><a class="skip-link" href="#home">К содержимому</a><main>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" content="#f3f2ef"><script src="https://telegram.org/js/telegram-web-app.js"></script><meta name="color-scheme" content="light"><meta name="description" content="Запись на маникюр к Ярославе в Новогиреево: услуги, свободное время и примеры работ."><title>Yasa cat · запись на маникюр</title><link rel="stylesheet" href="/static/design/booking.css"></head><body><a class="skip-link" href="#home">К содержимому</a><main>
 <header>
-  <div class="brand">Yasa cat<small>Маникюр у Ярославы</small></div>
+  <div class="brand">YASA <span>CAT</span><small>NAIL STUDIO</small></div>
   <div class="tag-geo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Новогиреево</div>
 </header>
 
 <section id="home" class="screen">
   <div class="hero">
-    <h1>Маникюр<br>у Ярославы</h1>
-    <p>Покрытие, наращивание и дизайн.<br>Выбери услугу и удобное время.</p>
-    <button class="primary" data-go="services">Записаться на маникюр<svg class="button-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    <div class="hero-copy"><p class="hero-location">МОСКВА · НОВОГИРЕЕВО</p><h1>Твои ногти.<br>Твой стиль.</h1><p>Маникюр и дизайн у Ярославы</p></div>
+    <div class="hero-photo"><img src="/static/work-photo/72e6baaa3a42165d6055a933880dfff800b911c8220f877cd079d64c2187c93c" alt="Маникюр с дизайном" fetchpriority="high"><span class="hero-photo-label">YASA CAT<br>NAIL STUDIO</span></div>
+    <button class="primary" data-go="services"><span>Записаться</span><span class="cta-arrow" aria-hidden="true">↗</span></button>
   </div>
 
   <div class="section-head">
-    <h2>Работы Ярославы</h2>
+    <h2>Свежие работы<span class="section-dot">.</span></h2>
   </div>
   <div class="works-grid">
     <div class="work-card"><img loading="eager" src="data:image/jpeg;base64,...(photo 1)..." alt="Работа мастера"><div class="work-info"><span class="work-price">1 800 ₽</span><span class="work-meta">⏱ 1 ч 15 мин</span></div></div>
@@ -23,7 +23,7 @@
   </div>
 
   <div class="section-head">
-    <h2>Услуги и цены</h2>
+    <h2>Прайс<span class="section-dot">.</span></h2>
     <button class="text-btn" data-go="services">Все услуги</button>
   </div>
   <div id="home-services"></div>
@@ -120,7 +120,7 @@
 const tg = window.Telegram?.WebApp;
 tg?.ready();
 tg?.expand();
-try { tg?.setHeaderColor?.('#fcf9f7'); tg?.setBackgroundColor?.('#fcf9f7'); tg?.setBottomBarColor?.('#fcf9f7'); } catch (error) {}
+try { tg?.setHeaderColor?.('#f3f2ef'); tg?.setBackgroundColor?.('#f3f2ef'); tg?.setBottomBarColor?.('#f3f2ef'); } catch (error) {}
 
 const services = [
   { id: 'hygiene', name: 'Гигиенический маникюр', description: 'Без покрытия / укрепление базой, топом', minutes: 45, price: 700 },
