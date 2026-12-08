@@ -108,6 +108,33 @@ def import_config():
     print('BOOKING_CONFIGURATION_SAVED')
 
 
+
+def import_parts():
+    import hashlib
+    parts = []
+    while True:
+        raw = getpass.getpass('Private configuration part ' + str(len(parts) + 1) + ' (dot to finish): ').strip()
+        if raw == '.':
+            break
+        if not raw:
+            continue
+        if len(raw) > 120 or len(raw) % 2 or any(c not in '0123456789abcdefABCDEF' for c in raw):
+            print('PART_REJECTED', len(raw))
+            continue
+        parts.append(raw)
+        print('PART_ACCEPTED', len(parts), len(raw))
+    payload = bytes.fromhex(''.join(parts))
+    data = json.loads(payload.decode())
+    if not KEYS.issubset(data) or not all(isinstance(data[k], str) and data[k] for k in KEYS):
+        raise ValueError('Incomplete booking configuration')
+    if CONFIG.exists():
+        backup = ROOT / ('runtime.before-import-' + str(time.time_ns()) + '.json')
+        shutil.copyfile(CONFIG, backup)
+        backup.chmod(0o600)
+    private_json(CONFIG, data)
+    print('BOOKING_CONFIGURATION_SAVED', hashlib.sha256(payload).hexdigest())
+
+
 def wait_health(public=False, configured=False):
     endpoint = (URL if public else 'http://127.0.0.1:19083') + '/health'
     for _ in range(24):
@@ -220,7 +247,7 @@ def finish():
 if __name__ == '__main__':
     if Path(__file__).resolve().parent != CODE or os.geteuid() != 0:
         raise SystemExit('Run this helper from /opt/yasakat/code as root')
-    actions = {'inspect': inspect, 'import': import_config, 'stage': stage, 'proxy': proxy, 'finish': finish}
+    actions = {'inspect': inspect, 'import': import_config, 'parts': import_parts, 'stage': stage, 'proxy': proxy, 'finish': finish}
     try:
         actions[sys.argv[1]]()
     except Exception as error:
