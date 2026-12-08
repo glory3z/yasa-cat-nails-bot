@@ -138,3 +138,18 @@ h1{font-size:32px;letter-spacing:-1.3px}h2{font-size:24px;letter-spacing:-1px}.s
 body>nav{background:#f8f7f5;border-top:1px solid #d8d5d3;padding:8px 18px calc(8px + env(safe-area-inset-bottom,0px))}body>nav button{border-radius:8px;min-height:56px}body>nav button.active{background:#191819;color:white}.nav-inner{gap:4px}
 @media (hover:hover) and (pointer:fine){.primary:not(:disabled):hover{background:#373236}.service:not(:disabled):hover{border-color:#181718}}
 @media(max-width:359px){main{padding-left:14px;padding-right:14px}.hero-copy{padding-left:14px}.hero h1{font-size:28px}.hero-photo{height:225px}.hero .primary{padding-left:16px}}
+
+/* Softer, dimensional controls */
+.hero{border-radius:26px;background:#e9e5e4;box-shadow:0 14px 28px rgba(54,38,46,.12),0 3px 8px rgba(54,38,46,.06);isolation:isolate}
+.hero-copy{padding-left:20px}.hero-photo{border-radius:0 26px 0 0}
+.hero .primary{margin:0;min-height:65px;border-radius:0 0 26px 26px;background:linear-gradient(180deg,#353237 0%,#181718 78%);box-shadow:inset 0 1px rgba(255,255,255,.22),inset 0 -3px 4px rgba(0,0,0,.2);overflow:hidden}
+.cta-arrow{width:64px;background:linear-gradient(155deg,#ffd6e4 0%,#f08ab0 55%,#e56c99 100%);box-shadow:inset 1px 1px 0 rgba(255,255,255,.65),inset 0 -3px 4px rgba(147,43,82,.2);border-radius:20px 0 25px 0}
+.primary,.secondary{border-radius:17px;box-shadow:0 5px 12px rgba(31,24,28,.13),inset 0 1px 0 rgba(255,255,255,.23),inset 0 -2px 2px rgba(0,0,0,.15)}
+.primary{background:linear-gradient(180deg,#3b373b,#181718)}.secondary{background:linear-gradient(180deg,#fff,#e8e3e5);box-shadow:0 4px 10px rgba(53,39,46,.08),inset 0 1px 0 #fff}
+.primary:disabled{background:#777174;box-shadow:none}.primary:not(:disabled):active,.secondary:not(:disabled):active{transform:translateY(2px);box-shadow:inset 0 2px 5px rgba(0,0,0,.2)}
+.works-grid{gap:12px}.work-card{border-radius:18px;background:#fff;box-shadow:0 5px 15px rgba(54,38,46,.10),0 1px 3px rgba(54,38,46,.05)}.work-card img{border-radius:18px 18px 0 0}.work-info{border-radius:0 0 18px 18px}
+.service,.addon-item,.summary,.selection{border-radius:18px;box-shadow:0 5px 14px rgba(52,37,44,.07),inset 0 1px rgba(255,255,255,.9)}.service.selected{box-shadow:0 6px 15px rgba(42,30,36,.12),inset 0 1px #fff}.addon-item{border-radius:16px}
+.month-btn,.time{border-radius:13px;box-shadow:0 3px 8px rgba(48,34,42,.07),inset 0 1px #fff}.day.selected,.time.selected{box-shadow:inset 0 1px 1px rgba(255,255,255,.2),0 4px 8px rgba(30,20,25,.16)}
+.avatar{border-radius:16px;background:linear-gradient(145deg,#ffd5e4,#ed91b3);box-shadow:inset 0 1px rgba(255,255,255,.8),0 4px 9px rgba(140,67,91,.13)}.info-banner{border-radius:18px;box-shadow:inset 0 1px 2px rgba(255,255,255,.75)}
+body>nav{border-radius:20px 20px 0 0;box-shadow:0 -5px 22px rgba(38,28,33,.08)}body>nav button{border-radius:15px}body>nav button.active{background:linear-gradient(180deg,#373438,#191819);box-shadow:inset 0 1px rgba(255,255,255,.2),0 4px 10px rgba(30,20,25,.18)}
+@media(max-width:359px){.hero-copy{padding-left:16px}.hero .primary{padding-left:16px}.works-grid{gap:9px}}
