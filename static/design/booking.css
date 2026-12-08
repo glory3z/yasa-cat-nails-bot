@@ -169,3 +169,22 @@ header{margin-bottom:22px}.tag-geo{background:rgba(255,255,255,.65);border:1px s
 .info-banner{background:#ede2e5}.master{border-color:#e2d4d9}
 body>nav{background:rgba(255,251,251,.97);border-color:#ecdee2;box-shadow:0 -8px 28px rgba(66,40,51,.09)}
 @media(min-width:650px){body{background:#e9dfe2}main{box-shadow:0 16px 64px rgba(62,36,47,.1)}}
+
+/* A clearer type hierarchy and a distinct, dark hero surface. */
+:root{--bg:#f4f0ed;--paper:#fffdfa;--ink:#201b1d;--muted:#70656a;--line:#e3d8d8;--soft:#eee5e5}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#e9e1df}
+main{background:linear-gradient(180deg,#f6f2ef 0%,#f1ebe8 100%)}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.035em}
+h2{font-size:25px}.section-head h2{letter-spacing:-.035em}
+.brand{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;letter-spacing:-1.2px}
+.hero{background:#34252d;box-shadow:0 18px 32px rgba(48,29,38,.20),0 4px 10px rgba(48,29,38,.10)}
+.hero-copy{background:linear-gradient(145deg,#4c3541,#30222b)}
+.hero h1{color:#fff9f8;font-size:clamp(27px,8vw,37px);line-height:1.04;letter-spacing:-.045em}
+.hero .hero-location{color:#e9cdd7}.hero p:not(.hero-location){color:#f0dfe4}
+.tag-geo{background:#fffdfb;border-color:#e9dedc}
+.work-card,.service,.addon-item,.summary,.selection{background:#fffdfa}
+.work-info{background:#fffdfa}
+body>nav{background:rgba(255,253,251,.98)}
+@media(max-width:359px){.hero h1{font-size:27px}}
+
+.cta-arrow{font-family:Onest,Arial,sans-serif;font-variant-emoji:text}
